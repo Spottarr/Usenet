@@ -115,7 +115,7 @@ internal sealed class StreamingNntpServer : IAsyncDisposable
             case "OVER":
             {
                 var arg = parts.Length > 1 ? parts[1] : null;
-                if (arg != null && arg.StartsWith('<'))
+                if (arg != null && arg.StartsWith('<', StringComparison.Ordinal))
                 {
                     await WriteOverviewByMessageIdAsync(writer, arg, cancellationToken);
                     break;
@@ -131,7 +131,7 @@ internal sealed class StreamingNntpServer : IAsyncDisposable
                 var code = command == "HDR" ? "225" : "221";
                 var field = parts.Length > 1 ? parts[1] : "Subject";
                 var arg = parts.Length > 2 ? parts[2] : null;
-                if (arg != null && arg.StartsWith('<'))
+                if (arg != null && arg.StartsWith('<', StringComparison.Ordinal))
                 {
                     await WriteHeaderByMessageIdAsync(writer, code, field, arg, cancellationToken);
                     break;

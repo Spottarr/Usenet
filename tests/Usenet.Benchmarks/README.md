@@ -25,8 +25,8 @@ parsing.
 
 ## Running
 
-The project multi-targets `net8.0;net10.0` in line with the library. The baseline below was
-captured on `net10.0`:
+The project multi-targets `net8.0;net10.0;net11.0` in line with the library. The baseline below
+was captured on `net10.0`:
 
 ```bash
 # All benchmarks
@@ -34,7 +34,21 @@ dotnet run -c Release -f net10.0 --project tests/Usenet.Benchmarks -- --filter '
 
 # A single class
 dotnet run -c Release -f net10.0 --project tests/Usenet.Benchmarks -- --filter '*Yenc*'
+
+# Compare two runtimes in one run (net11.0 host required for the net11.0 job)
+dotnet run -c Release -f net11.0 --project tests/Usenet.Benchmarks -- \
+  --filter '*' --runtimes net10.0 net11.0
 ```
+
+> BenchmarkDotNet **0.16.0-preview.2** or later is required. The last stable release (0.15.8) has
+> no `net11.0` runtime moniker — `--runtimes net11.0` is rejected and a `net11.0` host crashes
+> during validation with `GetRuntimeVersion not implemented for NotRecognized`. Support was added
+> in [#2911](https://github.com/dotnet/BenchmarkDotNet/pull/2911), first shipped in 0.16.0-preview.1.
+
+> When comparing `net10.0` against `net11.0`, remember that the two jobs consume **different
+> assets** of the library: the net11.0 asset is compiled with runtime async, the net10.0 asset is
+> not. To attribute a delta to our codegen rather than to the runtime, add a control run with
+> `-p:Features=` (runtime async off, same TFM).
 
 > The harness is intentionally **excluded from `Usenet.slnx`** so the normal CI build/test
 > run (which operates on the solution) never picks it up — BenchmarkDotNet is slow and noisy
