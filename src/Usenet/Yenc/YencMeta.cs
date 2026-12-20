@@ -76,13 +76,11 @@ internal static class YencMeta
     {
         var size = footer.GetAndConvert(YencKeywords.Size, long.Parse);
         var part = footer.GetAndConvert(YencKeywords.Part, int.Parse);
-        var crc32 = footer.GetAndConvert<uint?>(
-            YencKeywords.Crc32,
-            crc => Convert.ToUInt32(crc, 16)
+        var crc32 = footer.GetAndConvert<uint?>(YencKeywords.Crc32, crc =>
+            Convert.ToUInt32(crc, 16)
         );
-        var partCrc32 = footer.GetAndConvert<uint?>(
-            YencKeywords.PartCrc32,
-            crc => Convert.ToUInt32(crc, 16)
+        var partCrc32 = footer.GetAndConvert<uint?>(YencKeywords.PartCrc32, crc =>
+            Convert.ToUInt32(crc, 16)
         );
 
         return new YencFooter(size > 0 ? size : 0, part > 0 ? part : 0, crc32, partCrc32);
