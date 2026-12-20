@@ -48,9 +48,8 @@ public static class HeaderDateParser
 
         var monthIndex =
             1
-            + Array.FindIndex(
-                DateTimeFormatInfo.InvariantInfo.AbbreviatedMonthNames,
-                m => string.Equals(m, month, StringComparison.OrdinalIgnoreCase)
+            + Array.FindIndex(DateTimeFormatInfo.InvariantInfo.AbbreviatedMonthNames, m =>
+                string.Equals(m, month, StringComparison.OrdinalIgnoreCase)
             );
 
         if (matches.Groups["year"].Value.Length < 4)
