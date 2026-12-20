@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
     <!-- Required for the idiomatic MemoryManager<byte>.Pin implementation in PooledBuffer. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <NeutralLanguage>en</NeutralLanguage>
@@ -19,6 +19,16 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <!--
+      Runtime async (https://github.com/dotnet/runtime/issues/109632) lets the runtime, rather than a
+      compiler-generated state machine, drive async methods. It is only supported (non-experimental)
+      on net11.0, so it is opted into per-TFM rather than globally: the net8.0/net10.0 assemblies keep
+      using classic state machines, the net11.0 assembly gets runtime async.
+    -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <Features>$(Features);runtime-async=on</Features>
   </PropertyGroup>
 
   <ItemGroup>

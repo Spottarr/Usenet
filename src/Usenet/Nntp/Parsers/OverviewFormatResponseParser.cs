@@ -43,7 +43,7 @@ internal class OverviewFormatResponseParser : IMultiLineResponseParser<NntpOverv
                 StringComparison.OrdinalIgnoreCase
             );
             var core = includesHeaderName ? trimmed[..^FullSuffix.Length] : trimmed;
-            var isMetadata = core.StartsWith(':');
+            var isMetadata = core.StartsWith(':', StringComparison.Ordinal);
             var name = isMetadata ? core.TrimStart(':') : core.TrimEnd(':');
 
             if (name.Length == 0)
